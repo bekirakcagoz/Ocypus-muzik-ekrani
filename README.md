@@ -21,7 +21,7 @@ Ocypus işlemci soğutucusunun 3,5 inç USB ekranında o an çalan müziği ve Y
 
 ## Kurulum
 
-1. `MuzikEkrani-Setup.exe` dosyasını çalıştır. Yönetici izni gerekmez.
+1. [Son sürümden](https://github.com/bekirakcagoz/Ocypus-muzik-ekrani/releases/latest) `MuzikEkrani-Setup.exe` dosyasını indirip çalıştır. Yönetici izni gerekmez.
 2. **Ocypus Display'i tepsi simgesinden kapat.** Ekranı aynı anda tek program kullanabilir.
 
 Çıkmak için tepsideki simgeye sağ tıklayıp **Çıkış**'ı seç. Ocypus Display'i yeniden açınca eski temana dönersin.
