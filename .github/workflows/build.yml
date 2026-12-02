@@ -1,0 +1,39 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Publish
+        run: dotnet publish -c Release -o publish
+
+      - name: Self-test
+        run: |
+          $p = Start-Process publish\MuzikEkrani.exe -ArgumentList '--test', 'test' -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or -not (Test-Path test\ok.txt)) { throw "Self-test failed ($($p.ExitCode))" }
+
+      - name: Build installer
+        run: |
+          choco install innosetup -y --no-progress
+          $iscc = Get-ChildItem 'C:\Program Files*\Inno Setup*\ISCC.exe' | Select-Object -First 1
+          & $iscc.FullName setup.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MuzikEkrani-Setup
+          path: MuzikEkrani-Setup.exe
+          if-no-files-found: error
