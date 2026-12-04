@@ -2,8 +2,8 @@
 [Setup]
 AppId={{7C1E6B0A-52B5-4C0E-9B0B-6B8C2C0E4D11}
 AppName=Müzik Ekranı
-AppVersion=1.0.0
-AppVerName=Müzik Ekranı 1.0.0
+AppVersion=1.1.0
+AppVerName=Müzik Ekranı 1.1.0
 DefaultDirName={autopf}\MuzikEkrani
 DefaultGroupName=Müzik Ekranı
 DisableProgramGroupPage=yes

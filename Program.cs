@@ -115,6 +115,8 @@ static class Program
         Check(NowPlaying.Pick([("a", true), ("b", true)], "b") == 1, "stay on current");
         Check(NowPlaying.Pick([("a", false), ("b", false)], "b") == 1, "keep last when all paused");
         Check(NowPlaying.Pick([], "b") == -1, "none");
+        Check(Winamp.Split("Sanatçı - Şarkı - Canlı") == ("Sanatçı", "Şarkı - Canlı"), "winamp artist and title");
+        Check(Winamp.Split("a-b-c") == ("", "a-b-c"), "winamp title only");
         Check(Screen.VideoArea(new(10, 20, 1920, 1080)) == new Rectangle(250, 20, 1440, 1080), "16:9 fills the panel");
         Check(Screen.VideoArea(new(0, 0, 400, 1000)) == new Rectangle(0, 0, 400, 1000), "vertical video is not cut");
 
@@ -164,6 +166,7 @@ sealed class NowPlaying
     static bool IsPlaying(Session s) => s.GetPlaybackInfo().PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
 
     readonly Timeline _timeline = new();
+    readonly Winamp _winamp = new();
 
     public async Task<Track?> Get((double Value, double Max)? slider)
     {
@@ -171,8 +174,16 @@ sealed class NowPlaying
         try
         {
             var all = _manager.GetSessions().ToArray();
-            int i = Pick(all.Select(x => (x.SourceAppUserModelId, IsPlaying(x))).ToArray(), _lastApp);
+            var apps = all.Select(x => (x.SourceAppUserModelId, IsPlaying(x))).ToList();
+            var winamp = _winamp.State();
+            if (winamp is bool on) apps.Add((Winamp.App, on));
+            int i = Pick(apps.ToArray(), _lastApp);
             if (i < 0) return null;
+            if (i == all.Length)
+            {
+                _lastApp = Winamp.App;
+                return await _winamp.Get(winamp == true);
+            }
             var s = all[i];
             var app = _lastApp = s.SourceAppUserModelId;
             var p = await s.TryGetMediaPropertiesAsync();

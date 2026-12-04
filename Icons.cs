@@ -22,7 +22,8 @@ static class Icons
     public static Image? For(string appId, string title) =>
         IsBrowser(appId) && IsYouTube(title, Windows().Select(w => w.Title)) ? YouTube : AppIcon(appId);
 
-    static Image? AppIcon(string appId)
+    /// Takes a Windows app id or the full path of an .exe.
+    public static Image? AppIcon(string appId)
     {
         if (!Cache.TryGetValue(appId, out var img))
         {
@@ -35,7 +36,7 @@ static class Icons
     static Image LoadAppIcon(string appId)
     {
         var iid = typeof(IShellItemImageFactory).GUID;
-        SHCreateItemFromParsingName(@"shell:AppsFolder\" + appId, 0, iid, out var factory);
+        SHCreateItemFromParsingName(Path.IsPathFullyQualified(appId) ? appId : @"shell:AppsFolder\" + appId, 0, iid, out var factory);
         const int iconOnly = 4;
         Marshal.ThrowExceptionForHR(factory.GetImage(new Size(96, 96), iconOnly, out var h));
         try

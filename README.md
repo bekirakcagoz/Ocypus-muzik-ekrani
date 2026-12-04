@@ -8,7 +8,7 @@ Ocypus işlemci soğutucusunun 3,5 inç USB ekranında o an çalan müziği ve Y
 
 ## Özellikler
 
-- Spotify, Apple Music ve tarayıcıda çalan YouTube için kapak, şarkı, sanatçı ve ilerleme çubuğu
+- Spotify, Apple Music, Winamp ve tarayıcıda çalan YouTube için kapak, şarkı, sanatçı ve ilerleme çubuğu
 - Sağ üstte çalan programın ikonu
 - YouTube oynarken videonun kendisi tam ekran; duraklatınca kapak ekranı
 - Hiçbir şey çalmıyorken saat ve tarih
@@ -35,7 +35,7 @@ Ocypus işlemci soğutucusunun 3,5 inç USB ekranında o an çalan müziği ve Y
 
 ## Gizlilik
 
-Program internete bağlanmaz ve hiçbir veri göndermez. Çalan medya bilgisini Windows'tan, YouTube görüntüsünü açık tarayıcı penceresinden okur ve yalnızca USB ekrana yollar. Hata kaydı `%LOCALAPPDATA%\MuzikEkrani.log` dosyasındadır.
+Program internete bağlanmaz ve hiçbir veri göndermez. Çalan medya bilgisini Windows'tan ve Winamp'tan, YouTube görüntüsünü açık tarayıcı penceresinden okur ve yalnızca USB ekrana yollar. Hata kaydı `%LOCALAPPDATA%\MuzikEkrani.log` dosyasındadır.
 
 ## Derleme
 
@@ -69,4 +69,4 @@ Canlı görüntüde kareler paketlenmeden, düz JPEG olarak art arda yazılır (
 
 ## English
 
-Shows cover, title, artist and progress of whatever Spotify, Apple Music or a YouTube tab is playing, with the source app's icon, on the Ocypus 3.5" LCD (USB `33C3:7789`). While a YouTube video plays in a visible tab, the video itself fills the panel. It needs no account or API key and makes no network connections. Close the vendor's Ocypus Display app first, because only one program can use the panel. The interface is in Turkish. Tested on one 640×480 panel (firmware 2.9) with Firefox. Not affiliated with Ocypus, Spotify, Apple or Google.
+Shows cover, title, artist and progress of whatever Spotify, Apple Music, Winamp or a YouTube tab is playing, with the source app's icon, on the Ocypus 3.5" LCD (USB `33C3:7789`). While a YouTube video plays in a visible tab, the video itself fills the panel. It needs no account or API key and makes no network connections. Close the vendor's Ocypus Display app first, because only one program can use the panel. The interface is in Turkish. Tested on one 640×480 panel (firmware 2.9) with Firefox. Not affiliated with Ocypus, Spotify, Apple or Google.
